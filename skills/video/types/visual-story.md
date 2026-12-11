@@ -1,6 +1,6 @@
 # Visual story
 
-A short vertical explainer that feels like a film, not slides: one illustrated world, a camera that moves through it, and the story told word by word in captions. It answers one "why" or "how come" question with a true number and a payoff. Run `../brief.md` first; technical rules come from `get_composition_guide`. Starting code: the `visual-story` recipe (`get_composition_guide` with `recipe: "visual-story"`), a 2D film about why bees build hexagons, told in captions at reading pace. Craft: `mosio/video-composition/craft/captions.md` (the caption engine) and `mosio/video-composition/craft/camera.md` (the 2D camera, flights, breakdowns).
+A short vertical explainer that feels like a film, not slides: one illustrated world, a camera that moves through it, and the story told word by word in captions. It answers one "why" or "how come" question with a true number and a payoff. Run `../brief.md` first; technical rules come from `get_composition_guide`. Look: the `visual-story` recipe, read as a style guide and never copied (chat: `get_composition_guide` with `recipe: "visual-story"`; terminal: `mosio add`), a 2D film about why bees build hexagons, told in captions at reading pace. Craft: `mosio/video-composition/craft/captions.md` (the caption engine) and `mosio/video-composition/craft/camera.md` (the 2D camera, flights, breakdowns).
 
 ## When to use
 
@@ -113,7 +113,7 @@ Narrated: token and phrase times come from the recording, not from the reading p
 
 ## Before you send
 
-- `preview_composition` until it passes; fix from `details`.
+- `check` after every edit and the preview (chat: `preview_composition`) until it passes; fix from the findings.
 - **Keyword check**: list each anchor token with its planned time and the event placed there. Every event time comes from `at()`, never a typed number. Watch those exact moments in the preview card: the box, glow, count or strike lands on its word.
 - Framing per beat: the subject in the hero zone, nothing behind the caption, counters clear of the hero, nothing cut at the edges, safe zones clear.
 - Transitions: no pops from nothing, no labels before their objects, no jump at a hand-off.

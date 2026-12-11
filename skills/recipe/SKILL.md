@@ -22,10 +22,12 @@ A **recipe** is a style guide, not a template to fill in. It has three parts: `R
 
 ## Use it, Chat (no shell)
 
+A recipe is only ever read, never installed into the user's project from chat.
+
 1. `get_composition_guide` with `recipe=<id>` (and `brand_id`). It returns the recipe's art direction, its plan (a technique per beat role, seconds per weight) and the brand tokens, under a header that says it is a style guide. The brand wins on colours, fonts, logo and words; the recipe wins on materials, type feel, camera and signature moves.
-2. Read the example as a reference only: `get_registry_item` with `name=<id>` and `code=true`. Look at how it builds its ground, textures, SVG and CSS patterns, camera and motion. Do not paste it into your project and swap the words.
+2. Read the example as a reference only: `get_registry_item` with `name=<id>` and `code=true`. Look at how it builds its ground, textures, SVG and CSS patterns, camera and motion. Do not paste it into your project and swap the words. (When the server has the registry tools under the terminal names, `registry_get` returns the same style guide.)
 3. Write the trait list (below) in your reply, so the user can see what you are about to make.
-4. Next: the `storyboard` skill, then `composition`.
+4. Next: the `storyboard` skill, then `composition`, writing your own scenes with `write_file` / `edit_file` and `check` after every edit.
 
 ## Use it, Terminal (shell)
 
@@ -35,7 +37,7 @@ mosio add <recipe> --to P          # recipe text, pin in P/mosio.json, example i
 mosio stills P/reference/<recipe> --at ...
 ```
 
-Open the contact sheet and at least the first, middle and last still files of the reference, then write `P/LOOK.md`. The CLI's `mosio-engine` skill (`references/registry.md`) has the details: edit `mosio.json` in place afterwards (a full rewrite loses the recipe pin; `mosio check` reports `W_REGISTRY_PIN_LOST`), and run `mosio ids P --write` before `inspect` when you reuse markup from the reference.
+The same through `mosio mcp`: `registry_search` (`type: recipe`), `registry_get` (the style guide as text), `registry_show` (licence, source, files), `registry_add`, and `stills` on the reference folder. Open the contact sheet and at least the first, middle and last still files of the reference, then write `P/LOOK.md`. The CLI's `mosio-engine` skill (`references/registry.md`) has the details: edit `mosio.json` in place afterwards (a full rewrite loses the recipe pin; `mosio check` reports `W_REGISTRY_PIN_LOST`), and run `mosio ids P --write` before `inspect` when you reuse markup from the reference.
 
 ## The trait list (`LOOK.md` in a terminal)
 

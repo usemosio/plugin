@@ -15,7 +15,7 @@ Posts go out in the user's own name, publicly, and cannot be changed from here o
 The social tools are on only where the workspace's server has posting enabled. No `list_social_accounts` in this conversation: say posting is not available here, give the finished video's link to post by hand, and never claim a post was made or scheduled.
 
 1. **Accounts.** `list_social_accounts`. None: send the `connect_url` (the dashboard, with each platform's own sign-in). Never ask for passwords.
-2. **What to post.** A finished video (`get_status` reports `done`; a draft full preview is never posted), the user's photos and videos (`list_social_uploads`), or text alone.
+2. **What to post.** A finished video (`job` or `get_status` reports `done`; a draft full preview is never posted), the user's photos and videos (`list_social_uploads`), or text alone.
 3. **When.** `get_social_calendar` for what is already planned and the free slots (WIB by default); `get_social_best_times` for when that audience is active. Spread posts over free slots instead of stacking them.
 4. **Caption** in the user's language and the brand's voice (`get_brand`), fitted to the platform (Threads 500 characters; a few relevant hashtags at most). Before a video to TikTok, YouTube or Pinterest, `get_social_account`: offer only the TikTok privacy levels it returns (the user's explicit choice), give YouTube a title and made_for_kids, pick a Pinterest board.
 5. **Approve, then post.** One post: `create_social_post` with `when` `now`, `schedule` or `next_slot`. A week of content: `when: "draft"` with planned times, the user reviews on the dashboard calendar or in chat, then `update_social_post` schedules the approved ones.

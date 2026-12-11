@@ -6,14 +6,14 @@ The assistant directs. It picks a **recipe** (a look: art direction, a plan per 
 
 ## Two ways to use it
 
-- **Chat (no shell)**: Claude.ai, ChatGPT. Only the Mosio connector is needed. The assistant reads the rules and the recipe from the server (`get_composition_guide`), creates the project with `edit_composition`, and you watch the preview in the chat.
-- **Terminal (shell)**: Claude Code, Codex. Install the CLI (`npm i -g @usemosio/cli`, then `mosio doctor`) and run `mosio mcp install`: it adds the CLI's own `mosio-engine` skill and the `mosio-cloud` tools. The assistant builds the project in a folder and checks and renders it on your machine.
+- **Chat (no shell)**: Claude.ai, ChatGPT. Only the Mosio connector (`https://mcp.mosio.me/mcp`) is needed. For a workspace with the Mosio format on, the assistant edits your Mosio project with the **same tool names as the terminal** plus a `project_id`: `get_project`, `list_files`, `read_file`, `write_file`, `edit_file`, `check`, `history`, `diff` (first server release), with `inspect`, `stills`, `render`, `job`, `rollback` and the registry tools following. Until a tool exists on the server, the assistant uses today's equivalents (`inspect_composition`, `preview_composition`, `render_composition`, `get_status`). Creating a brand-new Mosio project from chat is not available yet: open or create the video in Mosio Studio (it converts to the Mosio format), then the assistant edits it.
+- **Terminal (shell)**: Claude Code, Codex, Cursor. Install the CLI (`npm i -g @usemosio/cli`, then `mosio setup` and `mosio doctor`) and run `mosio mcp install`: it wires the local `mosio mcp` server (`get_project`, `create_project`, `list_files`, `read_file`, `write_file`, `edit_file`, `ids`, `check`, `inspect`, `stills`, `plan`, `render`, `job`, `history`, `diff`, `rollback`, `registry_*`, `notes_*`, `studio_focus`), the remote `mosio-cloud` server (brands, notes, media, voice, social, discover, cloud render) and the CLI's `mosio-engine` skill. The assistant builds the project in a folder and checks and renders it on your machine.
 
-The skills are the same in both; each step says what to do on each path.
+The skills are the same in both; each step says what to do on each path. Recipes are style guides in both: chat reads them with `get_composition_guide recipe=<id>`, a terminal with `mosio add`, `mosio stills` and a `LOOK.md`. The example is a reference and is never the video.
 
 ## Rollout: the Mosio format must be on for your workspace
 
-The Mosio format (`mosio.json` plus scenes) is being turned on workspace by workspace. Until it is on for yours, the Mosio server still answers with the older single-file rules, and `edit_composition` with `files` is refused. Ask Mosio to turn it on, or keep using the older connector, `usemosio/connector`, which keeps working unchanged.
+The Mosio format (`mosio.json` plus scenes) is being turned on workspace by workspace, and **it must be on for your workspace** for the chat file tools to work during the rollout. Until it is on for yours, the Mosio server keeps the older behaviour (one HTML file through `get_composition_guide` and `edit_composition`). Ask Mosio to turn it on, or keep using the older connector, `usemosio/connector`, which keeps working unchanged. The terminal path does not depend on the flag.
 
 ## What's included
 
@@ -34,9 +34,9 @@ Claude Code:
 /plugin install mosio@mosio
 ```
 
-Then run `/mcp`, choose `mosio`, and sign in to Mosio. For the terminal path also run `npm i -g @usemosio/cli` and `mosio mcp install` inside your project folder. Start with `/mosio:video` or just ask for a video.
+Then run `/mcp`, choose `mosio`, and sign in to Mosio. Or skip the plugin and install from the CLI: `npm i -g @usemosio/cli`, `mosio setup`, then `mosio mcp install` (it wires the local `mosio mcp` tools, `mosio-cloud` and the `mosio-*` skills). Start with `/mosio:video` or just ask for a video.
 
-ChatGPT, or any client without plugins: add the connector alone. Settings, Connectors, add a custom connector, URL `https://mcp.mosio.me/mcp`. The skills then are not loaded; the server's own guide (`get_composition_guide`) carries the rules.
+Claude.ai and ChatGPT: add the connector. Settings, Connectors, add a custom connector, URL `https://mcp.mosio.me/mcp`, and sign in. In ChatGPT, or any client without plugins, the skills are not loaded; the server's own guide (`get_composition_guide`) carries the rules. The Mosio format must be on for the workspace during the rollout.
 
 ## Documentation
 
@@ -91,4 +91,4 @@ Parts of the `video`, `brief`, `storyboard` and `review` skills are adapted from
 
 ## Bahasa Indonesia
 
-Plugin ini menghubungkan Claude dengan Mosio untuk membuat video motion pendek bagi usaha, brand, kreator, dan pendidik: promo, konten, edukasi, iklan, dan pengumuman (vertikal, kotak, portrait, atau lebar). Video ditulis sebagai proyek Mosio (`mosio.json` plus satu file HTML per scene) dalam gaya sebuah recipe, lalu dicek, di-preview, dan di-render oleh Mosio. Bisa dipakai lewat chat (Claude.ai, ChatGPT, connector `https://mcp.mosio.me/mcp`) atau lewat terminal (Claude Code, Codex, dengan CLI `mosio`). Format Mosio dinyalakan per workspace selama masa peluncuran. Kebijakan privasi: https://mosio.me/en/privacy/ · Syarat layanan: https://mosio.me/en/terms/
+Plugin ini menghubungkan Claude dengan Mosio untuk membuat video motion pendek bagi usaha, brand, kreator, dan pendidik: promo, konten, edukasi, iklan, dan pengumuman (vertikal, kotak, portrait, atau lebar). Video ditulis sebagai proyek Mosio (`mosio.json` plus satu file HTML per scene) dalam gaya sebuah recipe, lalu dicek, di-preview, dan di-render oleh Mosio. Bisa dipakai lewat chat (Claude.ai, ChatGPT, connector `https://mcp.mosio.me/mcp`) atau lewat terminal (Claude Code, Codex, dengan CLI `mosio` dan `mosio mcp install`); chat dan terminal memakai nama tool yang sama. Format Mosio harus dinyalakan untuk workspace selama masa peluncuran; membuat proyek baru dari chat belum tersedia (buka atau buat videonya di Mosio Studio dulu). Kebijakan privasi: https://mosio.me/en/privacy/ · Syarat layanan: https://mosio.me/en/terms/

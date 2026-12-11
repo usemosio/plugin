@@ -81,7 +81,7 @@ One project, one swapped part. Mark the tested element so the next variant only 
 Test order: (1) **hook**, 3-5 hooks of different types with the same body and CTA; (2) **offer or benefit** with the winning hook; (3) **CTA** with the winning hook and offer, still matching the hook; (4) **size**, the winner in 9:16, 4:5 and 1:1.
 
 - Same length and scenes; only text changes. Check the longest hook still fits (7 words, inside the safe zone).
-- Preview each variant (`preview_composition`, or `mosio stills` in a terminal). Each render costs credits equal to its length: offer the number of variants and sizes before making them all.
+- Preview each variant (chat: `preview_composition`; terminal: `stills`). Each render costs credits equal to its length: offer the number of variants and sizes before making them all.
 - Title by variable, e.g. "Laundry Kilat, hook 2: pattern break", so Ads Manager results are easy to match.
 - If the CTA changes along with the hook, keep the pair matched and note the test is of the pair, not the hook alone.
 
