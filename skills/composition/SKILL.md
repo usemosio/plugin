@@ -16,7 +16,7 @@ A video is `mosio.json` (width, height, frame rate, the ordered scene list, decl
 
 1. The `video` flow first: goal, brand (`list_brands`, `get_brand`), type, brief, look, and the storyboard mapped onto the recipe's plan (the `storyboard` skill), approved by the user.
 2. The rules. Do not work from memory of an earlier version.
-   - **Chat (no shell):** `get_composition_guide` with the `brand_id` and the chosen `recipe` (reference only). It returns the project rules (the `mosio.json` fields, scene files, determinism, assets and fonts, sizes and safe zones, sound kit), the recipe's art direction and plan, and the brand tokens. The rules in it win over anything you remember. Calling it again in the same conversation, pass `rules: false`.
+   - **Chat (no shell):** `get_composition_guide` with the `brand_id` and the chosen `recipe` (reference only). Read the guide only; the example is looked at as stills, and code comes one snippet at a time (the `recipe` skill). It returns the project rules (the `mosio.json` fields, scene files, determinism, assets and fonts, sizes and safe zones, sound kit), the recipe's art direction and plan, and the brand tokens. The rules in it win over anything you remember. Calling it again in the same conversation, pass `rules: false`.
    - **Terminal (shell):** the CLI's `mosio-engine` skill (`mosio mcp install` installs it): follow its workflow and hard rules. State only the essentials from it: scenes are paused GSAP timelines registered with `__mosio.timeline(tl)`; no wall clock, `repeat: -1` or network; every file declared in `mosio.json`; every text element has a `data-mosio-id`; stay on the frame grid.
 
 ## Tools: one set for chat and terminal
@@ -45,16 +45,14 @@ In chat the first server release has `get_project`, `list_files`, `read_file`, `
 5. **Look** (the `review` skill): `inspect` / `stills` when the server has them, otherwise `inspect_composition project_id at=[...]`. Then **preview**: `preview_composition project_id` returns the facts and the Studio link for the user to watch. It is free.
 6. **Render only after the user agreed**: `render` (until it exists: `render_composition project_id`, `final`), then `job` (`get_status`), and share the link and `project_url`. It spends credits equal to the duration. A full cloud preview (`quality: "draft"`) costs credits too; offer it only when footage or a voice-over must be checked in sync, and say the cost first. Save the `project_id` in the production plan. A finished video with `flashes` flashes too fast in those seconds (a seizure risk): say so in one line and offer to fix it.
 
-## Build, Chat with a sandbox
+## Build, Chat with a sandbox (optional)
 
-Some chats can run commands (Claude.ai with code execution, others with a computer). Their network usually allows npm, pip and GitHub but not mosio.me. When the sandbox works, build and look there: it is free and fast, and the Mosio project stays the source of truth.
+Not the default. Whether a chat sandbox reaches npm or mosio.me depends on each user's settings (Claude.ai) or is absent (ChatGPT has no network). Default in chat: "Build, Chat (no shell)", editing on the server with the file tools. Use a sandbox only when `npm i -g @usemosio/cli@next` and `mosio setup` both succeed on the first try; if either fails, go back to the server path at once and do not retry.
 
-1. `npm i -g @usemosio/cli@next && mosio setup` (Chromium comes from a GitHub mirror when Google is blocked; `W_NO_SANDBOX` as root is expected). If install or setup fails, use "Build, Chat (no shell)" instead.
-2. Pull the project: `get_project` and `read_file` through the connector, write each file into a folder in the sandbox, `mosio check` there.
-3. Work as in the terminal path: edit, `mosio check`, `mosio stills` / `mosio inspect`, and a draft `mosio render` to look at timing.
-4. Push every changed file back through the connector (`edit_file` / `write_file` with `project_id` and `base_version`, `mosio.json` through `edit_composition`), then the connector's `check`. The Mosio project, not the sandbox, is what the user keeps; the sandbox is gone when the chat ends.
-5. The MP4 rendered in the sandbox is the user's to download from the chat. When the video must live in Mosio (posting, Studio, a share link), render it there after the user agreed (`render_composition`), which spends credits.
-6. Recipes and the registry: until the CLI reaches them through its GitHub mirror, read them through the connector (`get_registry_item`, `get_composition_guide recipe=...`).
+1. Pull the project with `get_project` and `read_file`, write the files into a sandbox folder, then `mosio check`, `mosio stills` / `mosio inspect` and a draft `mosio render` there for timing.
+2. Push every changed file back with `edit_file` / `write_file` (`project_id`, `base_version`; `mosio.json` through `edit_composition`), then the connector's `check`. The Mosio project, not the sandbox, is what the user keeps.
+3. The MP4 from the sandbox is the user's to download. A video that must live in Mosio (posting, Studio, share link) is rendered there after the user agreed (`render_composition`), which spends credits.
+4. Recipes: read the guide through the connector (`get_composition_guide recipe=...`, `get_registry_item`), as in the `recipe` skill. Do not fetch the example code.
 
 ## Build, Terminal (shell)
 

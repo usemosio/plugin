@@ -92,7 +92,7 @@ Ambiguous cases:
 ## Recipe and build notes
 
 - Pick from `recommend_recipes` or a `list_recipes` search, never by reading the whole catalogue: it is long, and the recommendation already ranks it against the brief. A library recipe (`library: true`) brings only a style's art direction, no plan or example.
-- A recipe is a style guide, never a mold and never a thing to copy: reproduce its look (ground, palette, type, camera, signature moves), take the content from the brief, reuse the example's techniques and not its words. The `recipe` skill has the steps.
+- A recipe is a style guide, never a mold and never a thing to copy: reproduce its look (ground, palette, type, camera, signature moves), take the content from the brief, reuse the example's techniques and not its words. In chat, read the guide only, look at the example as stills, and fetch a code snippet only for one specific technique; never the whole example code. The `recipe` skill has the steps.
 - The user asks what exists: `show_recipes`. Never list recipes in chat when a card can show them.
 - A ready effect or a whole scene (kinetic text, transition, lower third, chart, word-timed captions, animated icons): `search_registry` (English keywords) and `get_registry_item` before hand-building it. In the project it becomes a scene file of its own (the `motion` skill).
 

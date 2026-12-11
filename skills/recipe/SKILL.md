@@ -15,6 +15,7 @@ A **recipe** is a style guide, not a template to fill in. It has three parts: `R
 ## Choose (both paths)
 
 - **"What is there?"** `show_recipes` shows the gallery as a card. Do not list recipes in chat when a card can show them.
+- **Chat path in one line:** pick (`recommend_recipes`) → read the guide only → look at the example as stills → fetch a code snippet only for a specific technique → write your own scenes.
 - **Which one:** `recommend_recipes` with the brief in a sentence (and the beat roles, ratio and length when known) returns the best 2-3 with why, the workspace's own recipes (`rcp_...`, from `list_user_recipes`) included. The user names a feel or a kind ("yang retro", "gaya data"): `list_recipes` with `query`, `tag`, `ratio` or `max_duration`. Never read the whole catalogue to choose. The type file in the `video` skill names the usual starting point.
 - **A look from a reference video** the user likes: the `discover` skill ("Learn a look") turns it into the workspace's own recipe, with consent.
 - **"Pakai template aja" or "yang cepet"**: the best-fitting recipe, a short brief, the beats as decisions, then straight to the build and a free preview. The render still waits for the user.
@@ -25,7 +26,7 @@ A **recipe** is a style guide, not a template to fill in. It has three parts: `R
 A recipe is only ever read, never installed into the user's project from chat.
 
 1. `get_composition_guide` with `recipe=<id>` (and `brand_id`). It returns the recipe's art direction, its plan (a technique per beat role, seconds per weight) and the brand tokens, under a header that says it is a style guide. The brand wins on colours, fonts, logo and words; the recipe wins on materials, type feel, camera and signature moves.
-2. Read the example as a reference only: `get_registry_item` with `name=<id>` and `code=true`. Look at how it builds its ground, textures, SVG and CSS patterns, camera and motion. Do not paste it into your project and swap the words. (When the server has the registry tools under the terminal names, `registry_get` returns the same style guide.)
+2. Read the guide only. Never fetch the whole example code in chat: it is 11k-42k tokens and you would copy it. Look at the example as stills (`get_registry_item` with `name=<id>`, the stills option the tool lists) and compare them with the guide. Need one technique (a texture, a camera move, an SVG pattern)? Ask `get_registry_item` for that one code snippet by name, read it, and write your own version. Do not paste it into your project and swap the words. (When the server has the registry tools under the terminal names, `registry_get` returns the same guide.)
 3. Write the trait list (below) in your reply, so the user can see what you are about to make.
 4. Next: the `storyboard` skill, then `composition`, writing your own scenes with `write_file` / `edit_file` and `check` after every edit.
 
