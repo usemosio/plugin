@@ -19,7 +19,7 @@ The flow below is the same on both. Only the tools differ.
 
 How to tell: a shell is available and `mosio --version` runs: terminal. Otherwise chat. Never ask the user to install anything for the chat path.
 
-**Chat limits today.** Creating a new Mosio project from chat is not available on the server yet: say so plainly, and ask the user to open or create the video in Mosio Studio (it converts to the Mosio format), then edit it with the file tools. A workspace without the Mosio format turned on keeps the old connector behaviour (one HTML file through `get_composition_guide` and `edit_composition`): say so in one sentence and follow that guide, not this flow.
+**New videos in chat.** A new video starts as one HTML with `edit_composition` (`html` or `start`, no `project_id`). For a workspace with the Mosio format on, the server converts it once and says so in its answer; from then on edit it with the file tools. A workspace without the Mosio format (the answer does not say it converted) keeps the old connector behaviour (one HTML file through `get_composition_guide` and `edit_composition`): say so in one sentence and follow that guide, not this flow.
 
 ## Language
 
