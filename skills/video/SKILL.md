@@ -120,7 +120,7 @@ Each render costs credits equal to its duration and cannot be undone, which is w
 
 - No Mosio tools in this conversation (not connected or not signed in): ask the user to connect Mosio and sign in, then stop. Never claim a storyboard, preview or video exists.
 - `check`, `edit_file` or `preview_composition` rejected or with findings: read the code, message and `fix`, fix, run `check` again. An edit refused as stale means the file changed since you read it: `read_file` again.
-- The file tools are not on the server for this workspace (the Mosio format is not turned on, or the tool does not exist yet): say so plainly in one sentence. For a workspace without the format, the old connector behaviour (one HTML file) is the only path; do not run this flow on it. A new project from chat is not available yet (see "Chat limits today").
+- The file tools are not on the server for this workspace (the Mosio format is not turned on, or the tool does not exist yet): say so plainly in one sentence. For a workspace without the format, the old connector behaviour (one HTML file) is the only path; do not run this flow on it. A new video starts as one HTML with `edit_composition`; for a workspace with the Mosio format on, the server converts it and says so, and the file tools take over.
 - `too_many_active_renders`: wait for the running video. Wrong video still rendering: `cancel_video`, then redo.
 
 ## Adapted from
