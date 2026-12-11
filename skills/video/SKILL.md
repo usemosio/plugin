@@ -19,6 +19,8 @@ The flow below is the same on both. Only the tools differ.
 
 How to tell: a shell is available and `mosio --version` runs: terminal. Otherwise chat. Never ask the user to install anything for the chat path.
 
+With a shell, always take the terminal path, even when a Mosio connector from claude.ai or ChatGPT is also connected: build in a local folder with the CLI or the local `mosio mcp` tools. Never use the remote file tools (`read_file`, `write_file`, `edit_file`, `check`, `history`, `diff` with a required `project_id`) from a terminal; the server stops serving them to known coding agents, but a connector synced from a chat account can still show them.
+
 **New videos in chat.** A new video starts as one HTML with `edit_composition` (`html` or `start`, no `project_id`). For a workspace with the Mosio format on, the server converts it once and says so in its answer; from then on edit it with the file tools. A workspace without the Mosio format (the answer does not say it converted) keeps the old connector behaviour (one HTML file through `get_composition_guide` and `edit_composition`): say so in one sentence and follow that guide, not this flow.
 
 ## Language
