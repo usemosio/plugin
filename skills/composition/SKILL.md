@@ -40,10 +40,21 @@ In chat the first server release has `get_project`, `list_files`, `read_file`, `
 
 1. **There must be a Mosio project.** Creating one from chat is **not available yet** on the server: say so plainly. The user opens or creates the video in Mosio Studio (it converts to the Mosio format), and you edit that project. If the workspace does not have the Mosio format on, the old connector behaviour applies (one HTML file, `get_composition_guide` and `edit_composition`): say so in one sentence and follow that guide instead of this one.
 2. **Orient:** `get_project` with the `project_id` (manifest, scene list, `version`), then `read_file` for every file you will change. Remember the `version` you read.
-3. **Edit:** one change per `edit_file`, with an exact `old_text` that is unique in that file, the `version` you read as `base_version`, and the `version` each answer returns for the next call. A new scene is a new file (`write_file`) plus its line in `mosio.json`. Keep each text element's `data-mosio-id`. Never rewrite a whole file for a small change.
+3. **Edit:** one change per `edit_file`, with an exact `old_text` that is unique in that file, the `version` you read as `base_version`, and the `version` each answer returns for the next call. A new scene is a new file (`write_file`) plus its line in `mosio.json`. `write_file` and `edit_file` take only `.html`, `.css`, `.js` and `.mjs` under `scenes/`, `shared/` and `assets/`; change `mosio.json` (register a scene, durations) with `edit_composition`. Keep each text element's `data-mosio-id`. Never rewrite a whole file for a small change.
 4. **`check` after every edit.** Fix each finding (code, message, `fix`), edit again, check again, until clean or each remaining warning has a written reason. A stale `base_version` means the file changed (the user in Studio): `read_file` again.
 5. **Look** (the `review` skill): `inspect` / `stills` when the server has them, otherwise `inspect_composition project_id at=[...]`. Then **preview**: `preview_composition project_id` returns the facts and the Studio link for the user to watch. It is free.
 6. **Render only after the user agreed**: `render` (until it exists: `render_composition project_id`, `final`), then `job` (`get_status`), and share the link and `project_url`. It spends credits equal to the duration. A full cloud preview (`quality: "draft"`) costs credits too; offer it only when footage or a voice-over must be checked in sync, and say the cost first. Save the `project_id` in the production plan. A finished video with `flashes` flashes too fast in those seconds (a seizure risk): say so in one line and offer to fix it.
+
+## Build, Chat with a sandbox
+
+Some chats can run commands (Claude.ai with code execution, others with a computer). Their network usually allows npm, pip and GitHub but not mosio.me. When the sandbox works, build and look there: it is free and fast, and the Mosio project stays the source of truth.
+
+1. `npm i -g @usemosio/cli@next && mosio setup` (Chromium comes from a GitHub mirror when Google is blocked; `W_NO_SANDBOX` as root is expected). If install or setup fails, use "Build, Chat (no shell)" instead.
+2. Pull the project: `get_project` and `read_file` through the connector, write each file into a folder in the sandbox, `mosio check` there.
+3. Work as in the terminal path: edit, `mosio check`, `mosio stills` / `mosio inspect`, and a draft `mosio render` to look at timing.
+4. Push every changed file back through the connector (`edit_file` / `write_file` with `project_id` and `base_version`, `mosio.json` through `edit_composition`), then the connector's `check`. The Mosio project, not the sandbox, is what the user keeps; the sandbox is gone when the chat ends.
+5. The MP4 rendered in the sandbox is the user's to download from the chat. When the video must live in Mosio (posting, Studio, a share link), render it there after the user agreed (`render_composition`), which spends credits.
+6. Recipes and the registry: until the CLI reaches them through its GitHub mirror, read them through the connector (`get_registry_item`, `get_composition_guide recipe=...`).
 
 ## Build, Terminal (shell)
 
