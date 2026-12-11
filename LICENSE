@@ -1,0 +1,14 @@
+Mosio for Claude
+
+Copyright (c) 2026 Mosio. All rights reserved.
+
+The files in this plugin may be installed and used with Claude to work with
+the Mosio service, and copied for that purpose. They may not be modified,
+redistributed or used to build another product without written permission.
+
+Parts of the `video`, `brief`, `storyboard` and `review` skills are adapted from open-source works under the MIT
+and Apache-2.0 licences. Those parts remain under their own licences; see
+skills/video/NOTICE.md for the sources, copyright holders and licence texts.
+
+"HyperFrames", "HeyGen" and "GSAP" are trademarks of their owners and are
+named only as sources.

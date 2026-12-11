@@ -1,0 +1,33 @@
+{
+  "name": "mosio",
+  "displayName": "Mosio",
+  "version": "0.1.0",
+  "description": "Make short motion videos for businesses, brands, creators and educators: promos, social content, explainers, ads and announcements as animated typography and motion graphics. A video is a Mosio project (mosio.json plus one HTML scene per scene) written by the assistant in the look of a recipe, then checked, previewed and rendered by Mosio. Works in chat (Claude.ai, ChatGPT) through the Mosio connector and in a terminal (Claude Code, Codex) through the mosio CLI. No AI image or video generation: the motion is written as code.",
+  "author": {
+    "name": "Mosio",
+    "url": "https://mosio.me"
+  },
+  "homepage": "https://mosio.me",
+  "repository": "https://github.com/usemosio/plugin",
+  "privacyPolicyUrl": "https://mosio.me/en/privacy/",
+  "termsOfServiceUrl": "https://mosio.me/en/terms/",
+  "documentationUrl": "https://docs.mosio.me",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "video",
+    "motion graphics",
+    "animation",
+    "animated video",
+    "kinetic typography",
+    "promo",
+    "social content",
+    "explainer",
+    "reels",
+    "tiktok",
+    "business",
+    "creator",
+    "indonesia",
+    "animasi",
+    "video promosi"
+  ]
+}

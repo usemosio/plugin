@@ -1,0 +1,15 @@
+{
+  "name": "mosio",
+  "owner": {
+    "name": "Mosio",
+    "url": "https://mosio.me"
+  },
+  "description": "Mosio for agents",
+  "plugins": [
+    {
+      "name": "mosio",
+      "source": "./",
+      "description": "Short motion videos for businesses, brands and creators, written as Mosio projects and rendered by Mosio"
+    }
+  ]
+}
