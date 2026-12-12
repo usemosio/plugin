@@ -12,9 +12,9 @@ The assistant directs. It picks a **recipe** (a look: art direction, a plan per 
 
 The skills are the same in both; each step says what to do on each path. Recipes are style guides in both: chat reads them with `get_composition_guide recipe=<id>`, a terminal with `mosio add`, `mosio stills` and a `LOOK.md`. The example is a reference and is never the video.
 
-## Rollout: the Mosio format must be on for your workspace
+## The Mosio format is on for every workspace
 
-The Mosio format (`mosio.json` plus scenes) is being turned on workspace by workspace, and **it must be on for your workspace** for the chat file tools to work during the rollout. Until it is on for yours, the Mosio server keeps the older behaviour (one HTML file through `get_composition_guide` and `edit_composition`). Ask Mosio to turn it on, or keep using the older connector, `usemosio/connector`, which keeps working unchanged. The terminal path does not depend on the flag.
+Every workspace now uses the Mosio format (`mosio.json` plus scenes) in chat. A new video starts from the chat with `files` and no `project_id`; the server refuses a new single-HTML video. Older single-HTML videos still open and are converted on first edit.
 
 ## What's included
 
@@ -37,7 +37,7 @@ Claude Code:
 
 Then run `/mcp`, choose `mosio`, and sign in to Mosio. Or skip the plugin and install from the CLI: `npm i -g @usemosio/cli`, `mosio setup`, then `mosio mcp install` (it wires the local `mosio mcp` tools, `mosio-cloud` and the `mosio-*` skills). Start with `/mosio:video` or just ask for a video.
 
-Claude.ai and ChatGPT: add the connector. Settings, Connectors, add a custom connector, URL `https://mcp.mosio.me/mcp`, and sign in. In ChatGPT, or any client without plugins, the skills are not loaded; the server's own guide (`get_composition_guide`) carries the rules. The Mosio format must be on for the workspace during the rollout.
+Claude.ai and ChatGPT: add the connector. Settings, Connectors, add a custom connector, URL `https://mcp.mosio.me/mcp`, and sign in. In ChatGPT, or any client without plugins, the skills are not loaded; the server's own guide (`get_composition_guide`) carries the rules.
 
 ## Documentation
 
@@ -92,4 +92,4 @@ Parts of the `video`, `brief`, `storyboard` and `review` skills are adapted from
 
 ## Bahasa Indonesia
 
-Plugin ini menghubungkan Claude dengan Mosio untuk membuat video motion pendek bagi usaha, brand, kreator, dan pendidik: promo, konten, edukasi, iklan, dan pengumuman (vertikal, kotak, portrait, atau lebar). Video ditulis sebagai proyek Mosio (`mosio.json` plus satu file HTML per scene) dalam gaya sebuah recipe, lalu dicek, di-preview, dan di-render oleh Mosio. Bisa dipakai lewat chat (Claude.ai, ChatGPT, connector `https://mcp.mosio.me/mcp`) atau lewat terminal (Claude Code, Codex, dengan CLI `mosio` dan `mosio mcp install`); chat dan terminal memakai nama tool yang sama. Format Mosio harus dinyalakan untuk workspace selama masa peluncuran; membuat proyek baru dari chat belum tersedia (buka atau buat videonya di Mosio Studio dulu). Kebijakan privasi: https://mosio.me/en/privacy/ · Syarat layanan: https://mosio.me/en/terms/
+Plugin ini menghubungkan Claude dengan Mosio untuk membuat video motion pendek bagi usaha, brand, kreator, dan pendidik: promo, konten, edukasi, iklan, dan pengumuman (vertikal, kotak, portrait, atau lebar). Video ditulis sebagai proyek Mosio (`mosio.json` plus satu file HTML per scene) dalam gaya sebuah recipe, lalu dicek, di-preview, dan di-render oleh Mosio. Bisa dipakai lewat chat (Claude.ai, ChatGPT, connector `https://mcp.mosio.me/mcp`) atau lewat terminal (Claude Code, Codex, dengan CLI `mosio` dan `mosio mcp install`); chat dan terminal memakai nama tool yang sama. Kebijakan privasi: https://mosio.me/en/privacy/ · Syarat layanan: https://mosio.me/en/terms/
