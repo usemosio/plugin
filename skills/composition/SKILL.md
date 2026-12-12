@@ -68,6 +68,7 @@ Work in a project folder (start the agent inside it, not in `~`), following `mos
 ## Always
 
 - One paused GSAP timeline per scene, nothing that reads the clock, randomness, CSS animations or the network; audio, video and fonts only as files declared in `mosio.json`, at the paths the guide lists (the user's own media at the paths `list_media` gives).
+- A sound track in `mosio.json` is exactly `{"id", "src", "start_frame", "gain_db"}` (snake_case; `start_frame` and `gain_db` optional). No `frames`, `startFrame` or `volume`: the track plays to its file's end, loudness is `gain_db` (0 = as is). Its `src` must be a project file or media already attached to the project; attach a workspace upload first. Unknown fields fail the render with `E_MANIFEST`. Run `check` after every `edit_composition`, and never render before it passes.
 - Frame 0 shows the subject or its ground; the ending holds at least 2 s; scene changes are hard cuts by default, a soft transition only where the story changes.
 - Every size renders separately and spends credits equal to its duration; offer before making several.
 - A change to an existing video is a new revision of the same video: `get_project`, `read_file`, then `edit_file` (chat: with `project_id` and `base_version`), keeping each text element's `data-mosio-id`, and `check`.
