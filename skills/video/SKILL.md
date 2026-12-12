@@ -21,7 +21,7 @@ How to tell: a shell is available and `mosio --version` runs: terminal. Otherwis
 
 With a shell, always take the terminal path, even when a Mosio connector from claude.ai or ChatGPT is also connected: build in a local folder with the CLI or the local `mosio mcp` tools. Never use the remote file tools (`read_file`, `write_file`, `edit_file`, `check`, `history`, `diff` with a required `project_id`) from a terminal; the server stops serving them to known coding agents, but a connector synced from a chat account can still show them.
 
-**New videos in chat.** A new video starts as one HTML with `edit_composition` (`html` or `start`, no `project_id`). For a workspace with the Mosio format on, the server converts it once and says so in its answer; from then on edit it with the file tools. A workspace without the Mosio format (the answer does not say it converted) keeps the old connector behaviour (one HTML file through `get_composition_guide` and `edit_composition`): say so in one sentence and follow that guide, not this flow.
+**New videos in chat.** A new video is written as a Mosio project directly: `edit_composition` with `files` and no `project_id` writes `mosio.json` plus one `scenes/NN-id.html` per beat; then `write_file` / `edit_file` change scenes, `check` after each edit, and `preview_composition` last. There is no single-HTML start and no scene called `main`: every beat of the storyboard is its own scene, so the user can change one at a time in Studio. A workspace without the Mosio format (the call is refused for that reason) keeps the old connector behaviour (one HTML file through `get_composition_guide` and `edit_composition`): say so in one sentence and follow that guide, not this flow.
 
 ## Language
 
@@ -122,7 +122,7 @@ Each render costs credits equal to its duration and cannot be undone, which is w
 
 - No Mosio tools in this conversation (not connected or not signed in): ask the user to connect Mosio and sign in, then stop. Never claim a storyboard, preview or video exists.
 - `check`, `edit_file` or `preview_composition` rejected or with findings: read the code, message and `fix`, fix, run `check` again. An edit refused as stale means the file changed since you read it: `read_file` again.
-- The file tools are not on the server for this workspace (the Mosio format is not turned on, or the tool does not exist yet): say so plainly in one sentence. For a workspace without the format, the old connector behaviour (one HTML file) is the only path; do not run this flow on it. A new video starts as one HTML with `edit_composition`; for a workspace with the Mosio format on, the server converts it and says so, and the file tools take over.
+- The file tools are not on the server for this workspace (the Mosio format is not turned on, or the tool does not exist yet): say so plainly in one sentence. For a workspace without the format, the old connector behaviour (one HTML file) is the only path; do not run this flow on it. A new video is written as `mosio.json` plus one scene file per beat with `edit_composition` (`files`, no `project_id`); the file tools take over from there.
 - `too_many_active_renders`: wait for the running video. Wrong video still rendering: `cancel_video`, then redo.
 
 ## Adapted from

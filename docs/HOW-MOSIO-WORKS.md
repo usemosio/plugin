@@ -16,7 +16,7 @@ Status: 2026-12-11. Each part is marked **live** (works today), **PR** (written,
 ## 2. The video format
 
 - **Mosio format** (new): a project is a folder with `mosio.json` (size, fps, scenes with `id`/`src`/`frames`, transitions, audio, shared files) and **one HTML file per scene** under `scenes/`. `shared/` holds CSS and JS that every scene uses, and `assets/` holds media. Each scene has its own paused GSAP timeline. Every edit is a revision with history, takes and rollback.
-- **HyperFrames format** (old): one HTML file with one paused timeline. All existing cloud projects (about 430) are in this format, and new chat projects are still created in it **(live)**.
+- **HyperFrames format** (old): one HTML file with one paused timeline. All existing cloud projects (about 430) are in this format, and new chat projects were created in it until the chat path wrote Mosio projects directly (one scene per beat, `edit_composition` with `files`).
 - Converting old to new: the new Studio converts a project the first time it opens it **(live)**. `mosio import-hyperframes <src>` converts one locally **(live)**. Projects whose own JS engine reads files at runtime are fixed by **PR usemosio/mosio#445**.
 - Why scenes: a small revision re-renders only the scene that changed (cache per scene), the agent edits a small file instead of a 100 KB one, and beats can be added, removed or swapped by changing `mosio.json`.
 
