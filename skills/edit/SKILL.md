@@ -22,4 +22,5 @@ The type file is `types/footage-edit.md` in the `video` skill: read it first.
 - Say a fact comes from the brand only after `get_brand` returned it: `list_brands` gives names and taglines, nothing else. Never claim "best seller", an audience, a price or a contact the brand or the user did not give.
 - Never invent prices, discounts, numbers, contacts, addresses, hours, ratings or testimonials: ask, or leave them out. What the user says in this conversation wins over the brand; note the difference in one line.
 - Never call Mosio an "AI video generator": the motion is written as code.
+- The user left notes on the edit in Studio's Review mode ("udah aku kasih catatan")? `list_review_notes project_id` reads them (time, scene, text, drawings); fix each, then `resolve_review_note` with a short reply, so Studio shows it done. `list_notes` is the workspace Notes board, not these.
 - On-screen quotes and subtitles are the speaker's words; never claim the footage shows something it does not.
