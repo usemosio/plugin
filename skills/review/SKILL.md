@@ -1,6 +1,6 @@
 ---
 name: review
-description: "Check a Mosio video before the user sees it, or when they say something looks wrong: check, inspect and stills return lint findings, stills and measured findings (text outside its box, covered text, off-canvas, contrast, font fallback) with fix hints, then a checklist for whether the video is good, honest and works on mute. Chat and terminal use the same tool names (chat adds project_id; until inspect exists on the server, chat uses inspect_composition). Use for cek videonya, teksnya kepotong, kok kurang bagus, review video."
+description: "Check a Mosio video before the user sees it, or when they say something looks wrong: check, inspect and stills return lint findings, stills and measured findings (text outside its box, covered text, off-canvas, contrast, font fallback) with fix hints, then a checklist for whether the video is good, honest and works on mute. Chat and terminal use the same tool names (chat adds project_id; until inspect exists on the server, chat uses inspect_composition). Also when the user left notes in Studio's Review mode: list_review_notes reads them, resolve_review_note marks each done. Use for cek videonya, teksnya kepotong, kok kurang bagus, review video, aku udah kasih catatan, cek catatan di Studio."
 license: "Proprietary; adapted parts are MIT or Apache-2.0, see NOTICE.md"
 metadata:
   brand: Mosio
@@ -11,6 +11,10 @@ metadata:
 This is one step of the `video` skill's flow (workspace, goal, brand, material, type, brief, look (the recipe), storyboard, build, review, preview, render, post). Do this step, then offer the next one; never render before the user has seen a preview and agreed.
 
 `review.md` beside this file is the checklist: read "How to look", "Never ship", "Truth", "Purpose on mute" and "Checklist every round". Where it says "the HTML" or "the code", read the scene files.
+
+## The user's Studio notes
+
+When the user says they left notes, comments or drawings on the video ("udah aku kasih catatan", "cek catatan di Studio", "lihat coretan aku"), start with `list_review_notes project_id`, not `list_notes` (that is the workspace Notes board, research ideas). Each note gives its time or time range, scene, text, who wrote it and its drawings as positions on the frame; a note with a frame capture comes with that image. No project id? `get_workspace_context` lists the videos: ask which one when it is not clear. For each open note: look at its frame (`inspect_composition project_id at=[its time]`), fix it as below, then `resolve_review_note project_id note_id reply="what changed"` (in the user's language), one note at a time; a note you will not change gets `status: "wont-fix"` with a reply saying why. Studio shows each one done. Tell the user which notes you closed.
 
 ## Look
 
