@@ -98,7 +98,7 @@ Ambiguous cases:
 
 ## Project essentials
 
-- The rules come from `get_composition_guide` (chat) or the CLI's `mosio-engine` skill (terminal) and are checked before render: each scene its own paused GSAP timeline, nothing that reads the clock, random numbers or the network, every file declared in `mosio.json`, the user's own photos, footage and sound only at the paths `list_media` gives.
+- The rules come from `get_composition_guide` (chat) or the CLI's `mosio-engine` skill (terminal) and are checked before render: each scene its own paused GSAP timeline, nothing that reads the clock, random numbers or a run-time request (plain HTML with CDN tags is fine: the server and `mosio fix` download and declare the files), the user's own photos, footage and sound only at the paths `list_media` gives.
 - Every type keeps: the guide's sizes and safe zones, at most 7 words on screen at once, a first second that hooks ([hooks.md](hooks.md)), an ending (CTA, name, contact) held at least 2 s, no more than 3 flashes a second.
   - 7 words: a viewer scrolling on a phone reads one glance per beat; a longer line is still being read when the beat changes, so the message is lost.
   - Safe zones: Reels and TikTok cover the edges with the caption, buttons and account name; text there is hidden on the real post even when the preview shows it.

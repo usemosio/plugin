@@ -17,7 +17,7 @@ A video is `mosio.json` (width, height, frame rate, the ordered scene list, decl
 1. The `video` flow first: goal, brand (`list_brands`, `get_brand`), type, brief, look, and the storyboard mapped onto the recipe's plan (the `storyboard` skill), approved by the user.
 2. The rules. Do not work from memory of an earlier version.
    - **Chat (no shell):** `get_composition_guide` with the `brand_id` and the chosen `recipe` (reference only). Read the guide only; the example is looked at as stills, and code comes one snippet at a time (the `recipe` skill). It returns the project rules (the `mosio.json` fields, scene files, determinism, assets and fonts, sizes and safe zones, sound kit), the recipe's art direction and plan, and the brand tokens. The rules in it win over anything you remember. Calling it again in the same conversation, pass `rules: false`.
-   - **Terminal (shell):** the CLI's `mosio-engine` skill (`mosio mcp install` installs it): follow its workflow and hard rules. State only the essentials from it: scenes are paused GSAP timelines registered with `__mosio.timeline(tl)`; no wall clock, `repeat: -1` or network; every file declared in `mosio.json`; every text element has a `data-mosio-id`; stay on the frame grid.
+   - **Terminal (shell):** the CLI's `mosio-engine` skill (`mosio mcp install` installs it): follow its workflow and hard rules. State only the essentials from it: scenes are paused GSAP timelines registered with `__mosio.timeline(tl)`; no wall clock, `repeat: -1` or run-time request; plain HTML is enough (`mosio fix` handles libraries, downloads and `mosio.json`); every text element has a `data-mosio-id`; stay on the frame grid.
 
 ## Tools: one set for chat and terminal
 
@@ -67,7 +67,7 @@ Work in a project folder (start the agent inside it, not in `~`), following `mos
 
 ## Always
 
-- One paused GSAP timeline per scene, nothing that reads the clock, randomness, CSS animations or the network; audio, video and fonts only as files declared in `mosio.json`, at the paths the guide lists (the user's own media at the paths `list_media` gives).
+- One paused GSAP timeline per scene, nothing that reads the clock, randomness, CSS animations or a request while the page runs. Write plain HTML: CDN `<script>`, `<link>` and font tags and relative paths are fine, and `mosio.json` may be left out of a new video. The server (chat) and `mosio fix` (terminal; it runs before `check` and `render`) pin known libraries, download other external files into `assets/ext/`, make paths root-absolute, declare the files and write a missing `mosio.json`; the reply says what changed (`W_NORMALIZED_*`). The user's own media only at the paths `list_media` gives.
 - A sound track in `mosio.json` is exactly `{"id", "src", "start_frame", "gain_db"}` (snake_case; `start_frame` and `gain_db` optional). No `frames`, `startFrame` or `volume`: the track plays to its file's end, loudness is `gain_db` (0 = as is). Its `src` must be a project file or media already attached to the project; attach a workspace upload first. Unknown fields fail the render with `E_MANIFEST`. Run `check` after every `edit_composition`, and never render before it passes.
 - Frame 0 shows the subject or its ground; the ending holds at least 2 s; scene changes are hard cuts by default, a soft transition only where the story changes.
 - Every size renders separately and spends credits equal to its duration; offer before making several.
