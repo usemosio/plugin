@@ -38,7 +38,7 @@ const messages = [
 
 - Background: soft brand colour or a slow gradient. Header: initial circle or the user's logo, business or creator name, optional "online"; no call or video icons.
 - Bubbles: `max-width` about 78% of the thread, radius 40-48 px, a tail corner (radius 10-12 px) on the sender side of a turn's last bubble. Asker in the primary colour or a `color-mix` of it, answerer white or light grey.
-- Bubble text 46-54 px, captions ("Terbaca", time) at least 40 px. One "Hari ini" stamp above the first message; at most one simple tick or "Terbaca" under the last asker bubble.
+- Bubble text 54-60 px (never under 54: the guide's minimum for text that must be read), captions ("Terbaca", time) at least 40 px. One "Hari ini" stamp above the first message; at most one simple tick or "Terbaca" under the last asker bubble.
 - 9:16 (1080 × 1920): header about y 260-420, thread y 440-1480 with `overflow: hidden` and 80 px sides, newest bubble landing in the thread's lower third, clear of the bottom safe zone. 1:1 and 4:5: shorter thread, 3-4 messages. 16:9: thread on one side, title, product or topic visual on the other.
 
 ## 7 words, pacing
@@ -55,6 +55,8 @@ const messages = [
 | Ending       | 2 s+ held              | CTA, name, contact                        |
 
 ## Core code
+
+One scene per beat (for example the question, the answer, the proof, the CTA), not one timeline for the whole chat. Each scene has its own paused timeline, registered with `window.__mosio.timeline(tl)`. The code below builds one scene's timeline: run it over that beat's slice of `messages`, with the earlier bubbles already in place and not animated.
 
 The indicator (`#typing`, three dots `i`) and all bubbles sit in `#body`, inside the `overflow: hidden` thread. Bubbles are `position: absolute` with a computed `top` (set once, never animated). `transform-origin` goes in CSS (`.left { transform-origin: 0 100% }`, `.right { transform-origin: 100% 100% }`); it is not a starting transform, so it is safe.
 
@@ -133,4 +135,4 @@ The answerer's last bubble carries it: "Pesan sekarang, Kak" with the user's rea
 
 - [iart-ai/text-message-video-skills](https://github.com/iart-ai/text-message-video-skills) (MIT, © iart.ai), commit `3a800e1`: `skills/text-message-animation/SKILL.md`, `skills/text-message-animation/references/bubble-recipes.md`, `skills/text-message-animation/references/data-driven.md`.
 
-Changes by Mosio: condensed and rewritten from Remotion to one paused GSAP timeline (auto-scroll as a tween, bubble height from data, no audio pipeline, no CDN). Per-message sounds, iMessage/WhatsApp look-alikes, CSV batch rendering and render commands were dropped; added honesty rules ("Ilustrasi" label, testimonials only from real chats, correct answers for education), the 7-word bubble rule, the CTA from the last message, the education Q&A flavour and Indonesian examples. Full licence texts: `skills/licenses/` in the Mosio repo, or NOTICE.md beside this skill in the plugin.
+Changes by Mosio: condensed and rewritten from Remotion to paused GSAP timelines, one per scene (auto-scroll as a tween, bubble height from data, no audio pipeline, no CDN). Per-message sounds, iMessage/WhatsApp look-alikes, CSV batch rendering and render commands were dropped; added honesty rules ("Ilustrasi" label, testimonials only from real chats, correct answers for education), the 7-word bubble rule, the CTA from the last message, the education Q&A flavour and Indonesian examples. Full licence texts: `skills/licenses/` in the Mosio repo, or NOTICE.md beside this skill in the plugin.
