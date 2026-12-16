@@ -19,7 +19,7 @@ This is one step of the `video` skill's flow (workspace, goal, Kit, material (No
 
 **Terminal (shell):** the CLI's `mosio-brief` skill (installed by `mosio mcp install`) holds the same steps with its own references; use either, not both. The Kit and notes tools come from the `mosio-cloud` server it adds.
 
-Start straight with the questions or the brief: no preamble, no explaining this skill. Reply in the user's language; on-screen text defaults to Indonesian for Indonesian businesses.
+Start straight with the questions or the brief: no preamble, no explaining this skill. Reply in the user's language; on-screen text follows the language the user writes in (Indonesian when they write Indonesian or it is unclear).
 
 - Say a fact comes from the Kit only after `get_kit` returned it: `list_kits` gives names and one-line summaries, nothing else. Never claim "best seller", an audience, a price or a contact the Kit or the user did not give.
 - Never invent prices, discounts, numbers, contacts, addresses, hours, ratings or testimonials: ask, or leave them out. What the user says in this conversation wins over the Kit; note the difference in one line.
