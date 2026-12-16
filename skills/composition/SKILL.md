@@ -1,6 +1,6 @@
 ---
 name: composition
-description: "Write a video as a Mosio project: mosio.json plus one HTML scene file per scene, each with its own paused GSAP timeline, in the brand's colours and fonts and the chosen recipe's look. Chat and terminal agents use the same tools (get_project, read_file, write_file, edit_file, check, inspect, stills, render); chat adds a project_id. Use for any custom motion video after the brief and storyboard are approved, to change an existing video, or when the user shares HTML to turn into a video."
+description: "Write a video as a Mosio project: mosio.json plus one HTML scene file per scene, each with its own paused GSAP timeline, in the chosen Kit's colours and fonts (when a Kit is used) and the chosen recipe's look. Chat and terminal agents use the same tools (get_project, read_file, write_file, edit_file, check, inspect, stills, render); chat adds a project_id. Use for any custom motion video after the brief and storyboard are approved, to change an existing video, or when the user shares HTML to turn into a video."
 license: Proprietary
 metadata:
   brand: Mosio
@@ -8,16 +8,17 @@ metadata:
 
 # Mosio video composition
 
-This is one step of the `video` skill's flow (workspace, goal, brand, material, type, brief, look (the recipe), storyboard, build, review, preview, render, post). Do this step, then offer the next one; never render before the user has seen a preview and agreed.
+This is one step of the `video` skill's flow (workspace, goal, Kit, material, type, brief, look (the recipe), storyboard, build, review, preview, render, post). Do this step, then offer the next one; never render before the user has seen a preview and agreed.
 
 A video is `mosio.json` (width, height, frame rate, the ordered scene list, declared assets) plus one HTML file per scene under `scenes/` (optional shared CSS and JS under `shared/`). Each scene is its own page with its own paused GSAP timeline, so one scene can be changed without touching the rest. The looks you build from are **recipes**; read one as a style guide, never copy its example (the `recipe` skill).
 
 ## Before writing
 
-1. The `video` flow first: goal, brand (`list_brands`, `get_brand`), type, brief, look, and the storyboard mapped onto the recipe's plan (the `storyboard` skill), approved by the user.
+1. The `video` flow first: goal, Kit (`list_kits`, `get_kit`; opt-in), type, brief, look, and the storyboard mapped onto the recipe's plan (the `storyboard` skill), approved by the user.
 2. The rules. Do not work from memory of an earlier version.
-   - **Chat (no shell):** `get_composition_guide` with the `brand_id` and the chosen `recipe` (reference only). Read the guide only; the example is looked at as stills, and code comes one snippet at a time (the `recipe` skill). It returns the project rules (the `mosio.json` fields, scene files, determinism, assets and fonts, sizes and safe zones, sound kit), the recipe's art direction and plan, and the brand tokens. The rules in it win over anything you remember. Calling it again in the same conversation, pass `rules: false`.
+   - **Chat (no shell):** `get_composition_guide` with the chosen `recipe` and, only when a Kit is picked, the Kit's id (`brd_…`) as `brand_id` (reference only). Read the guide only; the example is looked at as stills, and code comes one snippet at a time (the `recipe` skill). It returns the project rules (the `mosio.json` fields, scene files, determinism, assets and fonts, sizes and safe zones, sound kit), the recipe's art direction and plan, and the Kit tokens (when a Kit is applied). The rules in it win over anything you remember. Calling it again in the same conversation, pass `rules: false`.
    - **Terminal (shell):** the CLI's `mosio-engine` skill (`mosio mcp install` installs it): follow its workflow and hard rules. State only the essentials from it: scenes are paused GSAP timelines registered with `__mosio.timeline(tl)`; no wall clock, `repeat: -1` or network; every file declared in `mosio.json`; every text element has a `data-mosio-id`; stay on the frame grid.
+   - **A Kit, only when one was picked** (the `kit` skill; none picked means the recipe's own look): scenes get its colours and fonts as CSS variables by linking `/shared/base.css` (`<link rel="stylesheet" href="/shared/base.css">`) and using the variables instead of hard-coded values. Chat copies the Kit in with `apply_kit_to_project`; a terminal runs `mosio kit use <name|path> -p <project>`.
 
 ## Tools: one set for chat and terminal
 
@@ -63,7 +64,7 @@ Work in a project folder (start the agent inside it, not in `~`), following `mos
 3. **`check` after every edit**; fix findings; `ids` when markup was reused from a reference.
 4. `inspect` and `stills` at the moments you pick; open the images and look. `plan` shows what a render would redo.
 5. `render` as a draft while iterating (long renders return a `job_id`: `job`), the final once, never with a lowered quality. It runs on the user's own machine. Ask the user before the final render, as in chat.
-6. `history`, `diff` and `rollback` to review or undo. Take footage, captions and sound from the CLI's `mosio-media` skill. Brands, notes, voices, media and cloud render come from the `mosio-cloud` server.
+6. `history`, `diff` and `rollback` to review or undo. Take footage, captions and sound from the CLI's `mosio-media` skill. Kits, notes, voices, media and cloud render come from the `mosio-cloud` server.
 
 ## Always
 

@@ -8,11 +8,11 @@ metadata:
 
 # Content storyboard
 
-This is one step of the `video` skill's flow (workspace, goal, brand, material, type, brief, look (the recipe), storyboard, build, review, preview, render, post). Do this step, then offer the next one; never render before the user has seen a preview and agreed.
+This is one step of the `video` skill's flow (workspace, goal, Kit, material, type, brief, look (the recipe), storyboard, build, review, preview, render, post). Do this step, then offer the next one; never render before the user has seen a preview and agreed.
 
 `brief.md` beside this file is the reference: read "Storyboard in two layers", "Show it and pick a recipe", "Layer 2, the recipe plan" and "Revisions". Where it says `data-duration` or one HTML file, read it as: the sum of the scene durations in `mosio.json`, and one scene file per beat or group of beats.
 
-1. **The brand, before writing a beat**, even when the user names the shop: `list_brands`, then `get_brand` with its `brand_id` (none, and the video is a story, a lesson or a creator's post: go on without one). Only what `get_brand` returns is the brand; the examples in `brief.md` are illustrations.
+1. **The Kit, before writing a beat (opt-in)**: a video uses a Kit only when the user or you pick one (`list_kits`; offer the `suggested: true` one, never apply it silently; with Kits in the workspace and no word from the user, ask once). For a chosen Kit, `get_kit`. None picked, or a story, a lesson or a creator's post: go on without one, in the recipe's own look. Only what `get_kit` returns is the Kit; the examples in `brief.md` are illustrations.
 2. **No brief yet?** Take the facts the user gave; ask only what is missing, in one batch of at most 5 questions. With enough to go on, write the brief in a few lines and continue.
 3. **Write layer 1**, the content: 3-6 beats, each with a role (hook, problem, fact, step, compare, number, proof, offer, cta, payoff), the on-screen text in quotes (at most 7 words), the key word, the data it uses, the subject and a weight (short, medium, long). No motion words and no seconds.
 4. **Show it** and get approval.
@@ -23,5 +23,5 @@ This is one step of the `video` skill's flow (workspace, goal, brand, material, 
    **A recipe change** (now, or after approval): read the new recipe as a style guide (chat: `get_composition_guide recipe=...`; terminal: `registry_get` or `mosio add` plus `mosio stills`) and compare its plan's kind of subject with the old one. Same kind: keep every beat, text and fact, redo only the mapping, no new content approval. Another kind (one product to an illustrated world, a conversation, characters): keep every fact and approved line, re-fit only the subjects and weights, show which beats changed, and ask once. A video already edited in Studio: say first that the scenes you rewrite replace those edits (they stay in `history`, and `rollback` restores them).
 7. **Next**, after approval and a recipe pick: the `composition` skill.
 
-- Say a fact comes from the brand only after `get_brand` returned it. Never invent prices, discounts, numbers, contacts, addresses, hours, ratings or testimonials: ask, or leave them out. What the user says in this conversation wins over the brand; note the difference in one line.
+- Say a fact comes from the Kit only after `get_kit` returned it. Never invent prices, discounts, numbers, contacts, addresses, hours, ratings or testimonials: ask, or leave them out. What the user says in this conversation wins over the Kit; note the difference in one line.
 - Never call Mosio an "AI video generator": the motion is written as code.

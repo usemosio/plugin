@@ -8,7 +8,7 @@ metadata:
 
 # Review a video
 
-This is one step of the `video` skill's flow (workspace, goal, brand, material, type, brief, look (the recipe), storyboard, build, review, preview, render, post). Do this step, then offer the next one; never render before the user has seen a preview and agreed.
+This is one step of the `video` skill's flow (workspace, goal, Kit, material, type, brief, look (the recipe), storyboard, build, review, preview, render, post). Do this step, then offer the next one; never render before the user has seen a preview and agreed.
 
 `review.md` beside this file is the checklist: read "How to look", "Never ship", "Truth", "Purpose on mute" and "Checklist every round". Where it says "the HTML" or "the code", read the scene files.
 
@@ -23,10 +23,11 @@ When the user says they left notes, comments or drawings on the video ("udah aku
 
 ## Then
 
+0. **Kit, only when the video uses one:** chat `check_kit_consistency` (a terminal `mosio kit check`) says whether the scenes follow the Kit's colours, fonts and words; a scene that does not link `/shared/base.css` shows plain defaults. Fix what it lists. No Kit picked: skip this.
 1. **Judge** the stills with the checklist, as a stranger watching once, on a phone, on mute. Findings you meant (an effect that overflows on purpose) get `data-layout-allow-overflow` / `data-layout-allow-overlap` on that element in its scene.
 2. **Fix and look again**, at most two rounds, one batch of fixes per round: `read_file`, then one `edit_file` per change (exact unique `old_text`; chat passes the `version` you read as `base_version`, a terminal the `tree` as `base_tree`), and `check` after every edit. Keep each text element's `data-mosio-id`.
 3. **Preview:** chat `preview_composition project_id` (facts and the Studio link) so the user sees it; terminal `stills`, and `render` as a draft when timing, motion or audio need a look.
 4. Tell the user in two or three lines what you found and changed. Never render the final: the user presses "Buat video" in the preview card, or agrees in chat.
 
-- Say a fact comes from the brand only after `get_brand` returned it. Never invent prices, discounts, numbers, contacts, addresses, hours, ratings or testimonials: ask, or leave them out.
+- Say a fact comes from the Kit only after `get_kit` returned it. Never invent prices, discounts, numbers, contacts, addresses, hours, ratings or testimonials: ask, or leave them out.
 - Never call Mosio an "AI video generator": the motion is written as code.
