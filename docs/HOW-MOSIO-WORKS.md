@@ -11,7 +11,7 @@ Status: 2026-12-11. Each part is marked **live** (works today), **PR** (written,
 | Tools | local `mosio mcp`: `get_project`, `create_project`, `read_file`/`write_file`/`edit_file`, `check`, `inspect`, `stills`, `plan`, `render`, `job`, `history`/`diff`/`rollback`, `registry_search`/`registry_get`/`registry_add`, `notes_*`, `studio_focus`. Cloud tools (Kits, notes, media, voice, social, cloud render) come from `mosio-cloud` | cloud tools: `get_composition_guide`, `edit_composition`, `preview_composition`, `inspect_composition`, `render_composition`, `get_project`, `get_status`, recipes, Kits (`list_kits`, `get_kit`, `apply_kit_to_project`, ...), media, notes, voice, social, discover |
 | Cost to Mosio | none (renders on the user's machine) | Cloud Run per render or inspect |
 
-**Live:** both. **Chat:** the server has `get_project`, `list_files`, `read_file`, `write_file`, `edit_file`, `check`, `history`, `diff`, `inspect_composition`, `preview_composition`, `render_composition`, `get_status` and the registry tools, each with a required `project_id`. A new video is `edit_composition` with `scenes`, `size` and `files`. No machine per user.
+**Live:** both. **Chat:** the server has `get_project`, `list_files`, `read_file`, `edit_composition` (every change, `edits` with a `path` or whole `files`; each save runs the check), `inspect_composition`, `preview_composition`, `render_composition`, `get_status` and the registry tools, each with a required `project_id`. A new video is `edit_composition` with `scenes`, `size` and `files`. No machine per user.
 
 ## 2. The video format
 
