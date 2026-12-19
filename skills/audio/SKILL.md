@@ -12,7 +12,7 @@ This is one step of the `video` skill's flow (workspace, goal, Kit, material (No
 
 A voice-over is spoken by the user's own Gemini or ElevenLabs account and billed there, not in credits; a wrong take costs them money and clutters their media. So the script is approved before it is spoken.
 
-The voice tools are on only where the server has them enabled. No `create_voiceover` in this conversation: say so, and offer the user's own recording instead (read the approved script on the phone, then `upload_media`); never claim a voice-over was made. Sound effects from the bundled library work either way.
+The voice tools are on only where the server has them enabled. No `create_voiceover` in this conversation: say so, and offer the user's own recording instead (read the approved script on the phone, then `upload_media`, or `import_media_url` for a public link to the file); never claim a voice-over was made. Sound effects from the bundled library work either way.
 
 1. **Script first.** Write it in the voice of the chosen Kit (when one is used) and the video's language, sized to the video: about 12-15 characters a second, so a 20 s video holds about 240-300 characters. Longer and the speaker rushes or the video overruns. Write it as it is spoken: numbers and abbreviations spelled out ("dua puluh ribu", not "20rb"). Show it and wait for a yes.
 2. **Voice.** `list_voices` shows a card where the user plays samples and picks one (the pick arrives as their next message); call it when they want to choose or describe a voice ("suara cewek yang ceria"). Gemini also has Indonesian and Javanese voices. No key: the result gives `settings_url`; send them there. Never ask for a key in the chat.

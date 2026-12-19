@@ -51,7 +51,7 @@
           "Show me Mosio recipes for a product announcement.",
           "Turn these three tips into a short explainer video."
         ],
-        "brandColor": "#111111",
+        "brandColor": "#2B5FFF",
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
       },
