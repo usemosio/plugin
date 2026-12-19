@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "mosio": {
+      "serverUrl": "https://mcp.mosio.me/mcp"
+    }
+  }
+}
