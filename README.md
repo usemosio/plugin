@@ -24,7 +24,16 @@ Every workspace now uses the Mosio format (`mosio.json` plus scenes) in chat. A 
 
 The detailed rules, the recipes and the craft references are read from the Mosio server (`get_composition_guide`, `list_recipes`, `skill_library`, `search_registry`) or from the CLI's `mosio-engine` skill, so they are always current without a plugin update.
 
+## Example prompts
+
+- "Make a 15-second vertical promo for my bakery: new croissant, Rp 25.000, open 7am to 9pm."
+- "Show me Mosio recipes for a product announcement."
+- "Turn these three tips into a short explainer video, then show me a preview."
+- "Use my coffee shop Kit for this video."
+
 ## Install
+
+ChatGPT and Codex: install Mosio from the plugin directory, then sign in with your Mosio account. The package for OpenAI is `plugin.json` and `mcp.json` at the root of this repository (`scripts/build-openai-zip.sh` builds the ZIP); Claude reads `.claude-plugin/` and `.mcp.json`. The skills are shared.
 
 Claude.ai: add it from the plugin directory (**Customize > Plugins**), then connect Mosio on the plugin's **Connectors** tab and sign in.
 

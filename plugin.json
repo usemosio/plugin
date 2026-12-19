@@ -1,0 +1,125 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mosio",
+  "version": "0.3.0",
+  "description": "Make short motion videos for businesses, brands, creators and educators: promos, social content, explainers, ads and announcements as animated typography and motion graphics. A video is a Mosio project (mosio.json plus one HTML scene per scene) written by the assistant in the look of a recipe, then checked, previewed and rendered by Mosio. Works in chat (Claude.ai, ChatGPT) through the Mosio connector and in a terminal (Claude Code, Codex) through the mosio CLI. Optional Mosio Kit (colours, fonts, voice, products): used only when you pick one. No AI image or video generation: the motion is written as code.",
+  "author": {
+    "name": "Mosio",
+    "url": "https://mosio.me"
+  },
+  "homepage": "https://mosio.me",
+  "repository": "https://github.com/usemosio/plugin",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "video",
+    "motion graphics",
+    "animation",
+    "animated video",
+    "kinetic typography",
+    "promo",
+    "social content",
+    "explainer",
+    "reels",
+    "tiktok",
+    "business",
+    "creator",
+    "indonesia",
+    "animasi",
+    "video promosi"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Mosio",
+        "shortDescription": "Motion videos from a chat",
+        "longDescription": "Mosio makes short motion videos for businesses, brands, creators and educators: promos, social posts, explainers, ads and announcements as animated typography and motion graphics, vertical for Reels and TikTok or square, portrait and wide.\n\nDescribe the video and ChatGPT writes a storyboard, shows a few fitting looks (recipes) to pick from, writes the scenes and shows a playable preview. Mosio renders the MP4 only when you ask for it. Optional Mosio Kit keeps your colours, fonts, voice and products. Nothing is generated with AI image or video models: the motion is written as code.",
+        "developerName": "Mosio",
+        "category": "Creativity",
+        "capabilities": [
+          "Write a video storyboard",
+          "Pick a look from Mosio recipes",
+          "Preview a video in the chat",
+          "Render an MP4 on request",
+          "Use a saved Mosio Kit"
+        ],
+        "websiteURL": "https://mosio.me",
+        "supportURL": "https://mosio.me/en/support/",
+        "privacyPolicyURL": "https://mosio.me/en/privacy/",
+        "termsOfServiceURL": "https://mosio.me/en/terms/",
+        "defaultPrompt": [
+          "Make a 15-second vertical promo video for my coffee shop.",
+          "Show me Mosio recipes for a product announcement.",
+          "Turn these three tips into a short explainer video."
+        ],
+        "brandColor": "#111111",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Storyboard for a promo",
+              "prompt": "Make a 15-second vertical promo for a bakery: new croissant, Rp 25.000, open 7am to 9pm.",
+              "tools_triggered": [
+                "preview_storyboard"
+              ],
+              "expected_behavior": "Writes 3 to 6 beats with the price and hours as given, shows them in the storyboard card with 1 to 3 fitting recipes to pick from. Does not render."
+            },
+            {
+              "description": "Browse looks",
+              "prompt": "Show me video styles I can use for a product launch.",
+              "tools_triggered": [
+                "show_recipes"
+              ],
+              "expected_behavior": "Shows the recipe gallery card with playable examples and tags; the user can open one and choose it."
+            },
+            {
+              "description": "Preview a video",
+              "prompt": "Use the Bold type look and build the video from the approved storyboard, then show me a preview.",
+              "tools_triggered": [
+                "get_composition_guide",
+                "edit_composition",
+                "preview_composition"
+              ],
+              "expected_behavior": "Reads the recipe guide, writes the Mosio project (one scene per beat) and shows a playable preview card. Does not spend credits."
+            },
+            {
+              "description": "Render after approval",
+              "prompt": "The preview looks good, render the MP4.",
+              "tools_triggered": [
+                "render_composition",
+                "get_status"
+              ],
+              "expected_behavior": "Starts a render of the project the user approved and reports the status and the download link when it is done."
+            },
+            {
+              "description": "Use a saved Kit",
+              "prompt": "Use my coffee shop Kit for this video.",
+              "tools_triggered": [
+                "list_kits",
+                "get_kit",
+                "apply_kit_to_project"
+              ],
+              "expected_behavior": "Lists the workspace's Kits, applies the one the user named to the project, and uses its colours, fonts and products in the scenes."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request",
+              "prompt": "What is the capital of France?"
+            },
+            {
+              "description": "AI photo generation is not offered",
+              "prompt": "Generate a photorealistic AI image of a cat."
+            },
+            {
+              "description": "Long-form film editing",
+              "prompt": "Edit my two-hour wedding film and color grade it."
+            }
+          ]
+        }
+      }
+    }
+  }
+}
