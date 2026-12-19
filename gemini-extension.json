@@ -1,6 +1,6 @@
 {
   "name": "mosio",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Make short motion videos (promos, social posts, explainers, ads) from a chat: storyboard, pick a look, preview, then render an MP4 with Mosio.",
   "mcpServers": {
     "mosio": {
@@ -8,5 +8,5 @@
       "type": "http"
     }
   },
-  "contextFileName": "GEMINI.md"
+  "contextFileName": "rules/mosio.md"
 }
