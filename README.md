@@ -35,6 +35,8 @@ The detailed rules, the recipes and the craft references are read from the Mosio
 
 ChatGPT and Codex: install Mosio from the plugin directory, then sign in with your Mosio account. The package for OpenAI is `plugin.json` and `mcp.json` at the root of this repository (`scripts/build-openai-zip.sh` builds the ZIP); Claude reads `.claude-plugin/` and `.mcp.json`. The skills are shared.
 
+Gemini CLI: `gemini extensions install https://github.com/usemosio/plugin`, then `/mcp auth mosio` once to sign in. The extension is `gemini-extension.json` and `GEMINI.md` at the root of this repository; it brings the same skills.
+
 Claude.ai: add it from the plugin directory (**Customize > Plugins**), then connect Mosio on the plugin's **Connectors** tab and sign in.
 
 Claude Code:
