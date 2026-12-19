@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "mosio": {
+      "type": "streamable-http",
+      "url": "https://mcp.mosio.me/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.mosio.me/api/auth/oauth2/authorize",
+            "tokenUrl": "https://app.mosio.me/api/auth/oauth2/token",
+            "resource": "https://mcp.mosio.me/mcp",
+            "client": {
+              "mode": "cimd"
+            }
+          }
+        }
+      }
+    }
+  }
+}

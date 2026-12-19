@@ -24,7 +24,16 @@ Every workspace now uses the Mosio format (`mosio.json` plus scenes) in chat. A 
 
 The detailed rules, the recipes and the craft references are read from the Mosio server (`get_composition_guide`, `list_recipes`, `skill_library`, `search_registry`) or from the CLI's `mosio-engine` skill, so they are always current without a plugin update.
 
+## Example prompts
+
+- "Make a 15-second vertical promo for my bakery: new croissant, Rp 25.000, open 7am to 9pm."
+- "Show me Mosio recipes for a product announcement."
+- "Turn these three tips into a short explainer video, then show me a preview."
+- "Use my coffee shop Kit for this video."
+
 ## Install
+
+ChatGPT and Codex: install Mosio from the plugin directory, then sign in with your Mosio account. The package for OpenAI is `plugin.json` and `mcp.json` at the root of this repository (`scripts/build-openai-zip.sh` builds the ZIP); Claude reads `.claude-plugin/` and `.mcp.json`. The skills are shared.
 
 Claude.ai: add it from the plugin directory (**Customize > Plugins**), then connect Mosio on the plugin's **Connectors** tab and sign in.
 
@@ -51,7 +60,7 @@ Guides and the REST API reference: https://docs.mosio.me
 - Topic research sends your question and optional context to Anthropic and its web search service, then returns cited findings for review.
 - Saved production plans contain your brief, cited research supplied by the assistant, storyboard and audio cues. You can resume or delete them through the connector; saving is not approval to render or publish. Public social reference links can be imported for analysis; recipe creation sends the video to Meta in contributor mode (which permits training) and its analysis to Anthropic only with your explicit consent.
 - When you ask what works on social media, Claude reads Discover: the posts your Mosio browser extension saved while you scrolled. To learn a post's look, Claude can keep its video as a reference in your workspace (`study_post`).
-- When you ask, Claude reads your Kits and applies one to a project only when you or Claude pick it (Claude may offer the suggested Kit, never applies it on its own). When you ask, Claude saves a change to a Kit (name, voice, colours, fonts, contact, products and prices) or proposes it for you to approve in the dashboard (`update_kit`, `propose_kit_change`); every change is a revision you can read (`get_kit_history`). Creating a brand-new Kit is done in the dashboard (Aset > Kit) or proposed with `propose_kit_change`.
+- When you ask, Claude reads your Kits and applies one to a project only when you or Claude pick it (Claude may offer the suggested Kit, never applies it on its own). When you ask, Claude saves a change to a Kit (name, voice, colours, fonts, contact, products and prices) or proposes it for you to approve in the dashboard (`update_kit`, `propose_kit_change`); every change is a revision you can read (`get_kit_history`). A new Kit is made in the dashboard (Aset > Kit), or by Claude with `create_brand` when you ask for one.
 - Your own photos, footage and sound (only the files you choose) go from your device to your Mosio workspace's storage. Mosio prepares a copy of each file for video on its servers; the copy carries no metadata (location, device). When Claude looks at one of your files, Mosio returns its length, numbered stills, scene cuts, silences, loudness, and an automatic transcript of any speech made on Mosio's servers with whisper.cpp.
 - When you ask for text behind a person, Claude asks Mosio to cut that person out of a few seconds of one of your videos (`make_cutout`); it creates no new imagery.
 - Voice-overs, music and sound effects (only when you ask, and only when an owner or admin of your workspace saved a Google Gemini or ElevenLabs key in the Mosio dashboard): Claude sends the script, the chosen model and voice, or the sound prompt to Mosio, which sends them with that key to the provider; the provider bills your own account. Keys are never entered in the chat.
