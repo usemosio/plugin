@@ -28,7 +28,7 @@ A recipe is only ever read, never installed into the user's project from chat.
 1. `get_composition_guide` with `recipe=<id>` (and, only when a Kit was picked, `brand_id` = the Kit's id, `brd_…`). It returns the recipe's art direction, its plan (a technique per beat role, seconds per weight) and the Kit tokens when a Kit is applied, under a header that says it is a style guide. With no Kit the recipe's own look (plain defaults) stands. A Kit wins on colours, fonts, logo and words; the recipe wins on materials, type feel, camera and signature moves.
 2. Read the guide only. Never fetch the whole example code in chat: it is 11k-42k tokens and you would copy it. Look at the example as stills (`get_registry_item` with `name=<id>`, the stills option the tool lists) and compare them with the guide. Need one technique (a texture, a camera move, an SVG pattern)? Ask `get_registry_item` for that one code snippet by name, read it, and write your own version. Do not paste it into your project and swap the words. (When the server has the registry tools under the terminal names, `registry_get` returns the same guide.)
 3. Write the trait list (below) in your reply, so the user can see what you are about to make.
-4. Next: the `storyboard` skill, then `composition`, writing your own scenes with `write_file` / `edit_file` and `check` after every edit.
+4. Next: the `storyboard` skill, then `composition`, writing your own scenes (chat: `edit_composition`, whose save runs the check; terminal: `write_file` / `edit_file` and `check` after every edit).
 
 ## Use it, Terminal (shell)
 

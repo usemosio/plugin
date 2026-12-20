@@ -113,7 +113,7 @@ Narrated: token and phrase times come from the recording, not from the reading p
 
 ## Before you send
 
-- `check` after every edit and the preview (chat: `preview_composition`) until it passes; fix from the findings.
+- Check after every edit (chat: each `edit_composition` save; terminal: `check`) and the preview (chat: `preview_composition`) until it passes; fix from the findings.
 - **Keyword check**: list each anchor token with its planned time and the event placed there. Every event time comes from `at()`, never a typed number. Watch those exact moments in the preview card: the box, glow, count or strike lands on its word.
 - Framing per beat: the subject in the hero zone, nothing behind the caption, counters clear of the hero, nothing cut at the edges, safe zones clear.
 - Transitions: no pops from nothing, no labels before their objects, no jump at a hand-off.
