@@ -17,7 +17,7 @@ Status: 2026-12-11. Each part is marked **live** (works today), **PR** (written,
 
 - **Mosio format** (new): a project is a folder with `mosio.json` (size, fps, scenes with `id`/`src`/`frames`, transitions, audio, shared files) and **one HTML file per scene** under `scenes/`. `shared/` holds CSS and JS that every scene uses, and `assets/` holds media. Each scene has its own paused GSAP timeline. Every edit is a revision with history, takes and rollback.
 - **HyperFrames format** (old): one HTML file with one paused timeline. All existing cloud projects (about 430) are in this format, and new chat projects were created in it until the chat path wrote Mosio projects directly (one scene per beat, `edit_composition` with `files`).
-- Converting old to new: the new Studio converts a project the first time it opens it **(live)**. `mosio import-hyperframes <src>` converts one locally **(live)**. Projects whose own JS engine reads files at runtime are fixed by **PR usemosio/mosio#445**.
+- Converting old to new: the new Studio converts a project the first time it opens it **(live)**. `mosio import-hyperframes <src>` converts one locally **(live)**. Projects whose own JS engine reads files at runtime are fixed by **PR usemosio/mosio-private#445**.
 - Why scenes: a small revision re-renders only the scene that changed (cache per scene), the agent edits a small file instead of a 100 KB one, and beats can be added, removed or swapped by changing `mosio.json`.
 
 ## 3. Recipes are style guides
@@ -53,7 +53,7 @@ Mosio's Brand is now called the **Kit**, for every workspace. A Kit is a documen
 ## 4. Setup and Chromium
 
 - `mosio setup` downloads pinned FFmpeg/ffprobe, fonts, scene libraries (GSAP, three.js, lottie-web, d3) and a pinned `chrome-headless-shell` 158.0.8127.88. Every file is checked against the SHA-256 in `toolchain.lock.json`. A system Chrome is not accepted, because renders must be identical on every machine.
-- Mirror: if the original host (`storage.googleapis.com`) is blocked, which happens in sandboxed agent environments, setup falls back to a byte-identical copy at https://github.com/usemosio/toolchain/releases. The hash is still checked. **PR usemosio/mosio#451** covers linux64; mac and win64 are being added. It needs a CLI release before users get it.
+- Mirror: if the original host (`storage.googleapis.com`) is blocked, which happens in sandboxed agent environments, setup falls back to a byte-identical copy at https://github.com/usemosio/toolchain/releases. The hash is still checked. **PR usemosio/mosio-private#451** covers linux64; mac and win64 are being added. It needs a CLI release before users get it.
 - Until then, in a sandbox that blocks Google: everything except `render`, frames and Studio works locally. Render through the Mosio MCP instead.
 - Chromium sandbox: see "Rendering in an agent sandbox" below.
 
@@ -63,7 +63,7 @@ Download order for Chromium:
 1. `storage.googleapis.com` (Chrome for Testing).
 2. `github.com/usemosio/toolchain` releases (byte-identical copy for linux64, mac-arm64, mac-x64 and win64).
 
-A DNS failure, a refused connection or a 403/404/407 moves to the next source at once. The connect timeout is 15 s. A SHA-256 mismatch also moves on, with a warning, and a file with the wrong hash is never used. The log names the source that was used. **PR usemosio/mosio#451** contains this; until it is merged and released, CLI 0.1.0-next.5 has only the Google URL.
+A DNS failure, a refused connection or a 403/404/407 moves to the next source at once. The connect timeout is 15 s. A SHA-256 mismatch also moves on, with a warning, and a file with the wrong hash is never used. The log names the source that was used. **PR usemosio/mosio-private#451** contains this; until it is merged and released, CLI 0.1.0-next.5 has only the Google URL.
 
 | Symptom | Meaning | Fix |
 |---|---|---|
