@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mosio",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Make short motion videos for businesses, brands, creators and educators: promos, social content, explainers, ads and announcements as animated typography and motion graphics. A video is a Mosio project (mosio.json plus one HTML scene per scene) written by the assistant in the look of a recipe, then checked, previewed and rendered by Mosio. Works in chat (Claude.ai, ChatGPT) through the Mosio connector and in a terminal (Claude Code, Codex) through the mosio CLI. Optional Mosio Kit (colours, fonts, voice, products): used only when you pick one. No AI image or video generation: the motion is written as code.",
   "author": {
     "name": "Mosio",
