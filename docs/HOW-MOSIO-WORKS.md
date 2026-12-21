@@ -8,7 +8,7 @@ Status: 2026-12-11. Each part is marked **live** (works today), **PR** (written,
 |---|---|---|
 | Where the work runs | the user's own computer, with the `mosio` CLI | Mosio Cloud, through the MCP server `https://mcp.mosio.me/mcp` |
 | Install | `npm i -g @usemosio/cli`, then `mosio setup`, then `mosio mcp install` (wires `mosio mcp` + `mosio-cloud` into the agent and installs the `mosio-*` skills) | add the Mosio connector, sign in with OAuth |
-| Tools | local `mosio mcp`: `get_project`, `create_project`, `read_file`/`write_file`/`edit_file`, `check`, `inspect`, `stills`, `plan`, `render`, `job`, `history`/`diff`/`rollback`, `registry_search`/`registry_get`/`registry_add`, `notes_*`, `studio_focus`. Cloud tools (Kits, notes, media, voice, social, cloud render) come from `mosio-cloud` | cloud tools: `get_composition_guide`, `edit_composition`, `preview_composition`, `inspect_composition`, `render_composition`, `get_project`, `get_status`, recipes, Kits (`list_kits`, `get_kit`, `apply_kit_to_project`, ...), media, notes, voice, social, discover |
+| Tools | local `mosio mcp`: `get_project`, `create_project`, `read_file`/`write_file`/`edit_file`, `check`, `inspect`, `stills`, `plan`, `render`, `job`, `history`/`diff`/`rollback`, `registry_search`/`registry_get`/`registry_add`, `list_review_notes`/`get_review_note`/`reply_review_note`/`resolve_review_note`, `studio_focus`. Cloud tools (Kits, notes, media, voice, social, cloud render) come from `mosio-cloud` | cloud tools: `get_composition_guide`, `edit_composition`, `preview_composition`, `inspect_composition`, `render_composition`, `get_project`, `get_status`, recipes, Kits (`list_kits`, `get_kit`, `apply_kit_to_project`, ...), media, notes, voice, social, discover |
 | Cost to Mosio | none (renders on the user's machine) | Cloud Run per render or inspect |
 
 **Live:** both. **Chat:** the server has `get_project`, `list_files`, `read_file`, `edit_composition` (every change, `edits` with a `path` or whole `files`; each save runs the check), `inspect_composition`, `preview_composition`, `render_composition`, `get_status` and the registry tools, each with a required `project_id`. A new video is `edit_composition` with `scenes`, `size` and `files`. No machine per user.
@@ -17,7 +17,7 @@ Status: 2026-12-11. Each part is marked **live** (works today), **PR** (written,
 
 - **Mosio format** (new): a project is a folder with `mosio.json` (size, fps, scenes with `id`/`src`/`frames`, transitions, audio, shared files) and **one HTML file per scene** under `scenes/`. `shared/` holds CSS and JS that every scene uses, and `assets/` holds media. Each scene has its own paused GSAP timeline. Every edit is a revision with history, takes and rollback.
 - **HyperFrames format** (old): one HTML file with one paused timeline. All existing cloud projects (about 430) are in this format, and new chat projects were created in it until the chat path wrote Mosio projects directly (one scene per beat, `edit_composition` with `files`).
-- Converting old to new: the new Studio converts a project the first time it opens it **(live)**. `mosio import-hyperframes <src>` converts one locally **(live)**. Projects whose own JS engine reads files at runtime are fixed by **PR usemosio/mosio-private#445**.
+- Converting old to new: the new Studio converts a project the first time it opens it **(live)**. `mosio import-hyperframes <src>` converts one locally **(live)**. Support for projects whose own JS engine reads files at runtime is coming in a CLI release.
 - Why scenes: a small revision re-renders only the scene that changed (cache per scene), the agent edits a small file instead of a 100 KB one, and beats can be added, removed or swapped by changing `mosio.json`.
 
 ## 3. Recipes are style guides
@@ -53,8 +53,8 @@ Mosio's Brand is now called the **Kit**, for every workspace. A Kit is a documen
 ## 4. Setup and Chromium
 
 - `mosio setup` downloads pinned FFmpeg/ffprobe, fonts, scene libraries (GSAP, three.js, lottie-web, d3) and a pinned `chrome-headless-shell` 158.0.8127.88. Every file is checked against the SHA-256 in `toolchain.lock.json`. A system Chrome is not accepted, because renders must be identical on every machine.
-- Mirror: if the original host (`storage.googleapis.com`) is blocked, which happens in sandboxed agent environments, setup falls back to a byte-identical copy at https://github.com/usemosio/toolchain/releases. The hash is still checked. **PR usemosio/mosio-private#451** covers linux64; mac and win64 are being added. It needs a CLI release before users get it.
-- Until then, in a sandbox that blocks Google: everything except `render`, frames and Studio works locally. Render through the Mosio MCP instead.
+- Mirror: if the original host (`storage.googleapis.com`) is blocked, which happens in sandboxed agent environments, setup falls back to a byte-identical copy at https://github.com/usemosio/toolchain/releases (linux64, mac-arm64, mac-x64 and win64). The hash is still checked. This is in the released CLI (0.1.0 and later).
+- If every download source is blocked: everything except `render`, frames and Studio works locally. Render through the Mosio MCP instead.
 - Chromium sandbox: see "Rendering in an agent sandbox" below.
 
 ### Rendering in an agent sandbox (Claude.ai, Codex, Docker)
@@ -63,15 +63,15 @@ Download order for Chromium:
 1. `storage.googleapis.com` (Chrome for Testing).
 2. `github.com/usemosio/toolchain` releases (byte-identical copy for linux64, mac-arm64, mac-x64 and win64).
 
-A DNS failure, a refused connection or a 403/404/407 moves to the next source at once. The connect timeout is 15 s. A SHA-256 mismatch also moves on, with a warning, and a file with the wrong hash is never used. The log names the source that was used. **PR usemosio/mosio-private#451** contains this; until it is merged and released, CLI 0.1.0-next.5 has only the Google URL.
+A DNS failure, a refused connection or a 403/404/407 moves to the next source at once. The connect timeout is 15 s. A SHA-256 mismatch also moves on, with a warning, and a file with the wrong hash is never used. The log names the source that was used.
 
 | Symptom | Meaning | Fix |
 |---|---|---|
-| `E_SETUP`, Chromium download `ENOTFOUND` / 403 | Google is blocked and the CLI has no mirror yet (0.1.0-next.5) | `npm i -g @usemosio/cli@latest` once a release with the mirror is out. Until then render through the Mosio MCP. |
-| `E_ROOT_SANDBOX` | 0.1.0-next.5 runs Chromium with its sandbox, and the sandbox refuses root | `useradd -m mosio && su mosio -c 'MOSIO_HOME=/home/mosio/.mosio mosio setup && MOSIO_HOME=/home/mosio/.mosio mosio render <project>'` |
-| `W_NO_SANDBOX` (from 0.1.0-next.6) | auto mode could not start the sandbox (root, AppArmor, no user namespaces) and rendered without it | Nothing to do in a container or agent sandbox, because the container is the boundary. On a laptop, fix the reason it names if you render HTML you did not write. |
+| `E_SETUP`, Chromium download `ENOTFOUND` / 403 | Google is blocked and the CLI is a prerelease without the mirror, or every source is blocked | `npm i -g @usemosio/cli@latest` (0.1.0 and later have the mirror). If GitHub is blocked too, render through the Mosio MCP. |
+| `E_ROOT_SANDBOX` | `MOSIO_SANDBOX=1` (sandbox required) as root: Chromium cannot run its sandbox as root | `useradd -m mosio && su mosio -c 'MOSIO_HOME=/home/mosio/.mosio mosio setup && MOSIO_HOME=/home/mosio/.mosio mosio render <project>'` |
+| `W_NO_SANDBOX` | auto mode could not start the sandbox (root, AppArmor, no user namespaces) and rendered without it | Nothing to do in a container or agent sandbox, because the container is the boundary. On a laptop, fix the reason it names if you render HTML you did not write. |
 
-Chromium sandbox, from 0.1.0-next.6 (**PR**, owner decision 2026-12-11):
+Chromium sandbox (`MOSIO_SANDBOX`):
 
 | `MOSIO_SANDBOX` | Behaviour |
 |---|---|
